@@ -1,33 +1,94 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta
-      name="description"
-      content="Anjali Suman's projects and practical data-science learning resources."
-    >
-    <title>Anjali Suman</title>
-    <link rel="stylesheet" href="styles.css">
+    <meta name="description" content="Anjali Suman, statistician. Explore student support and customer segmentation through interactive projects in Python, SQL and machine learning.">
+    <title>Anjali Suman · Statistics and data science</title>
+    <script src="/theme.js"></script>
+    <link rel="stylesheet" href="/styles.css?v=portfolio">
+    <script defer src="results.js"></script>
+    <script defer src="plots.js"></script>
   </head>
   <body>
-    <main>
-      <p class="eyebrow">Anjali Suman</p>
-      <h1>Learning in public, one useful project at a time.</h1>
-      <p class="intro">
-        Practical data-science projects, experiments, and learning resources.
-      </p>
-      <nav aria-label="Primary links">
-        <a class="primary" href="https://anjaliml.github.io/DataScience-Python101/">
-          Explore Python 101
-        </a>
-        <a href="cv/">CV</a>
-        <a href="https://github.com/AnjaliML">View GitHub</a>
+    <a class="skip" href="#projects">Skip to projects</a>
+    <header class="mast">
+      <a class="brand" href="/" aria-label="Anjali Suman home">
+        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="8" cy="10" r="6" fill="var(--blue)"/>
+          <circle cx="23" cy="8" r="4" fill="var(--orange)"/>
+          <circle cx="19" cy="23" r="7" fill="var(--green)"/>
+        </svg>
+        Anjali Suman
+      </a>
+      <nav aria-label="Main">
+        <a href="/#projects">Projects</a>
+        <a href="/DataScience-Python101/">Python 101</a>
+        <a href="/cv/">CV</a>
+        <a href="https://github.com/AnjaliML">GitHub ↗</a>
       </nav>
+      <div class="themes" role="group" aria-label="Colour theme" hidden>
+        <button data-choice="system" aria-label="System theme" title="Follow device theme"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></button>
+        <button data-choice="light" aria-label="Light theme" title="Light theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+        <button data-choice="dark" aria-label="Dark theme" title="Dark theme"><svg viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg></button>
+      </div>
+    </header>
+    <main>
+      <div class="intro">
+        <div>
+          <p class="kicker">Statistics &amp; data science</p>
+          <h1>Anjali <em>Suman</em></h1>
+        </div>
+        <div class="bio">
+          <p>I’m a statistician working with Python, SQL and machine learning. Here you can explore shopping patterns and compare ways of offering student support.</p>
+          <a href="/cv/">View my CV <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <section id="projects" aria-labelledby="work">
+        <h2 id="work">Selected projects</h2>
+        <div class="studies">
+          <article>
+            <p class="kicker">01 &nbsp; / &nbsp; K-means clustering</p>
+            <h3>Customer segmentation</h3>
+            <p class="question">How distinct are the five customer groups in a year of synthetic retail orders?</p>
+            <figure>
+              <figcaption>850 of 2,400 shoppers <span>t-SNE projection</span></figcaption>
+              <div class="scatter interactive" hidden>
+                <svg id="map" viewBox="0 0 270 240" role="img" aria-label="Two-dimensional projection of five overlapping groups. Choose a group to see its median order count and days since last purchase."></svg>
+                <div id="legend" role="group" aria-label="Highlight a customer group"></div>
+              </div>
+              <p id="profile" class="finding" aria-live="polite">Select a group to see where it overlaps with others and how often its customers placed orders.</p>
+              <noscript>See the full analysis for the interactive projection.</noscript>
+            </figure>
+            <div class="actions">
+              <a class="primary" href="/customer-segmentation-synthetic/">Explore segments <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/AnjaliML/customer-segmentation-synthetic" aria-label="Customer segmentation source on GitHub">View code ↗</a>
+            </div>
+          </article>
+          <article>
+            <p class="kicker">02 &nbsp; / &nbsp; Logistic regression</p>
+            <h3>Student support triage</h3>
+            <p class="question">With the same number of check-ins, who makes the list when places are shared by module size?</p>
+            <figure>
+              <figcaption>Withdrawals on the list <span>252 in total</span></figcaption>
+              <div class="curve interactive" hidden>
+                <div class="keys"><span>One list <b id="pool"></b></span><span>By module size <b id="quota"></b></span></div>
+                <svg id="lines" viewBox="0 0 410 149" role="img" aria-label="Number of subsequent withdrawals included as capacity increases. The gap between the two lists narrows at higher budgets."></svg>
+                <label for="budget">Capacity <output id="pct" for="budget"></output>
+                  <input type="range" id="budget" min="1" max="30" step="1" value="10">
+                </label>
+              </div>
+              <p id="comparison" class="finding" aria-live="polite">With 760 places, the pooled list included 51 of the 252 learners who later withdrew. Sharing places by module size included 68.</p>
+            </figure>
+            <div class="actions">
+              <a class="primary" href="/student-support-triage/">Explore outreach <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/AnjaliML/student-support-triage" aria-label="Student support source on GitHub">View code ↗</a>
+            </div>
+          </article>
+        </div>
+        <p class="credit">The outreach comparison is exploratory. It uses aggregated results from the <a href="https://doi.org/10.24432/C5KK69">Open University Learning Analytics Dataset</a>, Kuzilek, Hlosta &amp; Zdrahal (2015), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+      </section>
     </main>
-    <footer>
-      <span>© 2026 Anjali Suman</span>
-      <span>Built simply. Hosted on GitHub Pages.</span>
-    </footer>
+    <footer><span>© 2026 Anjali Suman</span><a href="/DataScience-Python101/">Learn with Python 101 ↗</a></footer>
   </body>
 </html>
